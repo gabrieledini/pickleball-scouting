@@ -1,6 +1,6 @@
 // Configurazione dello scouting (ES module).
 // Sostituire con l'URL del sito tracker (placeholder).
-const DEFAULT_TRACKER_URL = 'https://pickleball-tracker.netlify.app';
+const DEFAULT_TRACKER_URL = 'https://incandescent-marshmallow-c0b84a.netlify.app';
 const LS_KEY = 'pb-scouting:tracker';
 
 // Override via query string ?tracker=<url> (es. http://localhost:8888 con netlify dev), salvato in localStorage.
