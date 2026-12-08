@@ -20,7 +20,7 @@ body {
 :focus-visible { outline: 3px solid var(--pb-ball); outline-offset: 2px; box-shadow: 0 0 0 5px var(--pb-ball-edge); }
 
 .top {
-  padding: 14px 16px; color: #fff;
+  padding: calc(14px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 14px calc(16px + env(safe-area-inset-left)); color: #fff;
   background: linear-gradient(135deg, var(--pb-kitchen), var(--pb-court) 75%);
 }
 .top h1 { margin: 0 0 8px; font: 700 clamp(1.8rem, 6vw, 2.6rem)/1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
@@ -31,7 +31,7 @@ body {
   border: 1px solid rgba(255, 255, 255, .5); border-radius: 10px; background: rgba(6, 16, 12, .35); color: #fff;
   font: 600 1rem system-ui, sans-serif;
 }
-main { max-width: 1000px; margin: 0 auto; padding: 16px; }
+main { max-width: 1000px; margin: 0 auto; padding: 16px calc(16px + env(safe-area-inset-right)) 16px calc(16px + env(safe-area-inset-left)); }
 
 .board { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: stretch; }
 .team {
@@ -93,7 +93,7 @@ button.ghost {
 .log .shot svg { width: 40px; height: 22px; padding: 2px 4px; border-radius: 5px; background: var(--pb-court); color: #fff; }
 .log .sc { font: 700 1.3rem var(--display); font-variant-numeric: tabular-nums; }
 
-.foot { max-width: 1000px; margin: 0 auto; padding: 8px 16px 32px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: .9rem; }
+.foot { max-width: 1000px; margin: 0 auto; padding: 8px 16px calc(32px + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: .9rem; }
 .foot a { color: var(--pb-court); font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
 .foot code { word-break: break-all; }
 
@@ -115,3 +115,6 @@ button.ghost {
 @media (prefers-reduced-motion: reduce) { #toast { transition: none; } }
 .override { flex: 1 1 100%; margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--pb-ball); color: #1b1800; border: 2px solid var(--pb-ball-edge); font-weight: 600; }
 .override a { color: #1b1800; text-decoration: underline; }
+
+.install { display: flex; align-items: center; gap: 8px; max-width: 1000px; margin: 8px auto 0; padding: 8px 16px; font-size: .9rem; background: var(--pb-surface); border: 1px solid var(--pb-border); border-radius: 10px; }
+.install span { flex: 1; }

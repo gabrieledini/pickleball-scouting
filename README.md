@@ -18,6 +18,13 @@ test/                 test (npm test)
 netlify.toml          deploy statico
 ```
 
+## Installare l'app sullo smartphone
+
+- **Android (Chrome)**: apri il sito, tocca il bottone "Installa app" in pagina oppure menu ⋮ → "Installa app" / "Aggiungi a schermata Home".
+- **iPhone (Safari)**: apri il sito, tocca Condividi → "Aggiungi alla schermata Home".
+
+Le icone si rigenerano con `node scripts/make-icons.mjs` (scrive in `icons/`). Il service worker `sw.js` è minimale (nessuna cache).
+
 ## Provarlo in locale
 
 ```

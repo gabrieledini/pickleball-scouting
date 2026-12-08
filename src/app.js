@@ -170,3 +170,38 @@ picker.addEventListener('pb-error', (e) => {
   toast(`Errore: ${e.detail?.message || 'invio non riuscito'}. Punteggio invariato.`, true);
 });
 picker.addEventListener('pb-cancel', () => { pending = null; });
+
+// PWA: service worker minimo (nessuna cache) + invito all'installazione. Non bloccante.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); });
+}
+{
+  const LS_HINT = 'pb-scouting:install-hint-dismissed';
+  const box = $('install'), btn = $('install-btn'), txt = $('install-text');
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const dismissed = () => { try { return localStorage.getItem(LS_HINT) === '1'; } catch { return false; } };
+  let deferred = null;
+  $('install-close').addEventListener('click', () => {
+    box.hidden = true;
+    try { localStorage.setItem(LS_HINT, '1'); } catch { /* ignora */ }
+  });
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferred = e;
+    if (standalone) return;
+    txt.textContent = 'Installa Pickleball Scouting sul dispositivo.';
+    btn.hidden = false; box.hidden = false;
+  });
+  btn.addEventListener('click', async () => {
+    if (!deferred) return;
+    deferred.prompt();
+    await deferred.userChoice.catch(() => {});
+    deferred = null; box.hidden = true;
+  });
+  window.addEventListener('appinstalled', () => { box.hidden = true; });
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios && !standalone && !dismissed()) {
+    txt.textContent = 'Per installare: Condividi → Aggiungi alla schermata Home';
+    box.hidden = false;
+  }
+}
