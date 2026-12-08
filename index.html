@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f6e56">
+<title>Pickleball Scouting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="src/app.css">
+</head>
+<body>
+<header class="top">
+  <h1>Pickleball Scouting</h1>
+  <div class="meta">
+    <label>Torneo <input id="tournament" type="text" autocomplete="off" maxlength="80"></label>
+    <label>Partita <input id="match" type="text" autocomplete="off" maxlength="80"></label>
+  </div>
+</header>
+
+<main>
+  <section class="board" aria-label="Tabellone">
+    <div class="team a" id="team-A">
+      <h2>Squadra A</h2>
+      <div class="score" aria-live="polite"><span class="sr-only">Punteggio squadra A: </span><span id="score-A">0</span></div>
+      <div class="adj">
+        <button type="button" data-adj="A" data-d="-1" aria-label="Squadra A meno uno">−</button>
+        <button type="button" data-adj="A" data-d="1" aria-label="Squadra A più uno">+</button>
+      </div>
+      <label>Giocatore 1 <input id="p-A-0" type="text" autocomplete="off" maxlength="30"></label>
+      <label>Giocatore 2 <input id="p-A-1" type="text" autocomplete="off" maxlength="30"></label>
+    </div>
+    <div class="vs" aria-hidden="true">VS</div>
+    <div class="team b" id="team-B">
+      <h2>Squadra B</h2>
+      <div class="score" aria-live="polite"><span class="sr-only">Punteggio squadra B: </span><span id="score-B">0</span></div>
+      <div class="adj">
+        <button type="button" data-adj="B" data-d="-1" aria-label="Squadra B meno uno">−</button>
+        <button type="button" data-adj="B" data-d="1" aria-label="Squadra B più uno">+</button>
+      </div>
+      <label>Giocatore 1 <input id="p-B-0" type="text" autocomplete="off" maxlength="30"></label>
+      <label>Giocatore 2 <input id="p-B-1" type="text" autocomplete="off" maxlength="30"></label>
+    </div>
+  </section>
+  <p class="reset"><button type="button" id="reset" class="ghost">Azzera</button></p>
+
+  <section class="points" aria-label="Registra punto">
+    <div class="col a" id="pts-A"></div>
+    <div class="col b" id="pts-B"></div>
+  </section>
+
+  <section class="log" aria-labelledby="log-h">
+    <h2 id="log-h">Ultimi punti</h2>
+    <ol id="history"></ol>
+    <p id="history-empty" class="muted">Nessun punto registrato in questa sessione.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <a id="tracker-link" href="#" target="_blank" rel="noopener">Apri il tracker</a>
+  <span class="muted">Endpoint: <code id="endpoint"></code></span>
+  <p id="override" class="override" role="alert" hidden>Tracker personalizzato: <strong id="override-origin"></strong> · <a href="?tracker=">ripristina</a></p>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<pb-shot-picker id="picker"></pb-shot-picker>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
