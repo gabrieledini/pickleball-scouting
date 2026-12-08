@@ -1,0 +1,8 @@
+{
+  "name": "pb-scouting",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
